@@ -13,14 +13,14 @@ import com.mongodb.client.model.TimeSeriesGranularity;
 import com.mongodb.client.model.TimeSeriesOptions;
 
 public class MongodbConfig {
-    private static final String CONNECTION_STRING = "";
+    private static final String CONNECTION_STRING = "mongodb://admin:1@localhost:27017/";
     private static MongoDatabase database;
 
     public static MongoDatabase getDatabase() {
         if (database == null) {
             database = initializeDatabase();
         }
-        createTimeSeriesCollectionIfNotExists(database, "shipLocations");
+        createTimeSeriesCollectionIfNotExists(database, "dashboard");
 
         return database;
     }
@@ -51,7 +51,7 @@ public class MongodbConfig {
         }
 
         TimeSeriesOptions timeSeriesOptions = new TimeSeriesOptions("timestamp")
-                .metaField("boatId")
+                .metaField("timeboot")
                 .granularity(TimeSeriesGranularity.SECONDS);
 
         CreateCollectionOptions collOptions = new CreateCollectionOptions().timeSeriesOptions(timeSeriesOptions);

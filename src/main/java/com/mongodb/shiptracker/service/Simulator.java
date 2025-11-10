@@ -1,6 +1,7 @@
 package com.mongodb.shiptracker.service;
 
 import com.mongodb.shiptracker.model.Boat;
+import com.mongodb.shiptracker.model.Dashboard;
 import com.mongodb.shiptracker.repository.TimeSeriesRepositoryImpl;
 
 import java.util.ArrayList;
@@ -33,6 +34,8 @@ public class Simulator {
                         boat.getLocation().getLongitude() == boat.getDestination().getLongitude())) {
                     boat.move();
                     timeSeriesRepositoryImpl.logBoatLocation(boat.getBoatId(), boat.getLocation()); // Log the new location
+                    Dashboard dashboard = new Dashboard(System.currentTimeMillis(), System.currentTimeMillis() + 45, boat.getBoatId());
+                    timeSeriesRepositoryImpl.logDashboard(dashboard); // Log the new location
 
                     System.out.println("Boat " + boat.getBoatId() + " moved to new position: (" +
                             boat.getLocation().getLatitude() + ", " + boat.getLocation().getLongitude() + ")");

@@ -5,21 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="115c4bf3-1fbc-4b97-aded-8a46f5820b12" name="Changes" comment="Minor cleanup">
-      <change afterPath="$PROJECT_DIR$/.idea/uiDesigner.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/ShipTrackerApp.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/controller/ShipTrackerController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/model/BoatRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/service/BoatService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/service/DistanceService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/service/PortService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/model/Dashboard.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/ShipTracker.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/config/MongodbConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/config/MongodbConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/model/Boat.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/model/Boat.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/repository/BoatRepositoryImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/repository/BoatRepositoryImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/repository/TimeSeriesRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/repository/TimeSeriesRepository.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/repository/TimeSeriesRepositoryImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/repository/TimeSeriesRepositoryImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/service/Simulator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/service/Simulator.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,26 +28,26 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "timotheekelly"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;timotheekelly&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/timotheekelly/ship-tracker.git",
-    "accountId": "61448c97-0341-4446-b686-ae7539d2f624"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/timotheekelly/ship-tracker.git&quot;,
+    &quot;accountId&quot;: &quot;61448c97-0341-4446-b686-ae7539d2f624&quot;
   }
-}]]></component>
+}</component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 6
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6
+}</component>
   <component name="ProjectId" id="2oNmIx1NI6tOe2lj5XjiPIoP4zp" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+  <component name="ProjectLevelVcsManager">
     <ConfirmationsSetting value="2" id="Add" />
   </component>
   <component name="ProjectViewState">
@@ -67,6 +58,7 @@
   "keyToString": {
     "Application.Main.executor": "Run",
     "Application.ShipTracker.executor": "Run",
+    "Application.ShipTrackerApp.executor": "Run",
     "Application.Simulator.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
@@ -80,7 +72,7 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="Application.ShipTracker">
+  <component name="RunManager" selected="Application.ShipTrackerApp">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.mongodb.Main" />
       <module name="ship-tracker" />
@@ -107,6 +99,19 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="ShipTrackerApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.mongodb.shiptracker.ShipTrackerApp" />
+      <module name="ship-tracker" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.mongodb.shiptracker.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="Simulator" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.mongodb.shiptracker.service.Simulator" />
       <module name="ship-tracker" />
@@ -122,6 +127,7 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.ShipTrackerApp" />
         <item itemvalue="Application.ShipTracker" />
         <item itemvalue="Application.Simulator" />
         <item itemvalue="Application.Main" />

@@ -5,6 +5,7 @@ import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.model.*;
 import com.mongodb.shiptracker.config.MongodbConfig;
+import com.mongodb.shiptracker.model.Dashboard;
 import com.mongodb.shiptracker.model.Location;
 import org.bson.Document;
 
@@ -31,6 +32,18 @@ public class TimeSeriesRepositoryImpl implements TimeSeriesRepository {
         Document logEntry = new Document("boatId", boatId)
                 .append("timestamp", new Date())
                 .append("location", geoJsonLocation);
+
+        collection.insertOne(logEntry);
+    }
+
+    @Override
+    public void logDashboard(Dashboard dashboard) {
+        MongoCollection<Document> collection = database.getCollection("dashboard");
+        Document messageType = new Document("timeboot", dashboard.getTimeboot())
+                .append("messageType", dashboard.getMsgType());
+
+        Document logEntry = new Document("timestamp", new Date())
+                .append("messageType", messageType);
 
         collection.insertOne(logEntry);
     }
