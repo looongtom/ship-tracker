@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.concurrent.BlockingQueue;
 
 
 public class TimeSeriesRepositoryImpl implements TimeSeriesRepository {
@@ -46,6 +47,11 @@ public class TimeSeriesRepositoryImpl implements TimeSeriesRepository {
                 .append("messageType", messageType);
 
         collection.insertOne(logEntry);
+    }
+
+    @Override
+    public void saveBatchData(BlockingQueue<Dashboard> dashboard) {
+
     }
 
     @Override

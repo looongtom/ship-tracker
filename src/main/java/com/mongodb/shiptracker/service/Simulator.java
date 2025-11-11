@@ -6,6 +6,7 @@ import com.mongodb.shiptracker.repository.TimeSeriesRepositoryImpl;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class Simulator {
     private final List<Boat> boats;
@@ -29,26 +30,8 @@ public class Simulator {
             hasActiveBoats = false;
 
             // Move all boats in one step and log their locations
-            for (Boat boat : new ArrayList<>(boats)) {
-                if (!(boat.getLocation().getLatitude() == boat.getDestination().getLatitude() &&
-                        boat.getLocation().getLongitude() == boat.getDestination().getLongitude())) {
-                    boat.move();
-                    timeSeriesRepositoryImpl.logBoatLocation(boat.getBoatId(), boat.getLocation()); // Log the new location
-                    Dashboard dashboard = new Dashboard(System.currentTimeMillis(), System.currentTimeMillis() + 45, boat.getBoatId());
-                    timeSeriesRepositoryImpl.logDashboard(dashboard); // Log the new location
-
-                    System.out.println("Boat " + boat.getBoatId() + " moved to new position: (" +
-                            boat.getLocation().getLatitude() + ", " + boat.getLocation().getLongitude() + ")");
-
-                    hasActiveBoats = true;
-                } else {
-                    System.out.println("Boat " + boat.getBoatId() + " has reached its destination.");
-                }
-            }
-
-            // Remove boats that have reached their destinations after all have been processed
-            boats.removeIf(boat -> boat.getLocation().getLatitude() == boat.getDestination().getLatitude() &&
-                    boat.getLocation().getLongitude() == boat.getDestination().getLongitude());
+            Dashboard dashboard = new Dashboard(System.currentTimeMillis(), System.currentTimeMillis() + 45, UUID.randomUUID().toString());
+            timeSeriesRepositoryImpl.logDashboard(dashboard); // Log the new location
 
             try {
                 Thread.sleep(1000); // Pause for 1 second between steps to simulate real-time updates

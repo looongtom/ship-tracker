@@ -1,0 +1,4 @@
+timestamp,timeboot,value,sensorId,location
+1000,1,10.5,S1,
+1040,1,11.2,S1,
+1100,1,99.0,S2,Floor_1

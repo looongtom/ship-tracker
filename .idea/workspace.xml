@@ -5,12 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="115c4bf3-1fbc-4b97-aded-8a46f5820b12" name="Changes" comment="Minor cleanup">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/model/Dashboard.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/config/MongodbConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/config/MongodbConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/repository/TimeSeriesRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/repository/TimeSeriesRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/repository/TimeSeriesRepositoryImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/repository/TimeSeriesRepositoryImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/service/Simulator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/service/Simulator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/sort/message_ver2/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/sort/message_ver2/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/sort/message_ver2/MessageProcessor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mongodb/shiptracker/sort/message_ver2/MessageProcessor.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -69,16 +66,24 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.0",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="Application.ShipTrackerApp">
+  <component name="RunAnythingCache">
+    <option name="myCommands">
+      <command value="mvn clean install" />
+    </option>
+  </component>
+  <component name="RunManager" selected="Application.Main">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="com.mongodb.Main" />
+      <option name="MAIN_CLASS_NAME" value="com.mongodb.shiptracker.sort.message_ver2.Main" />
       <module name="ship-tracker" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.mongodb.*" />
+          <option name="PATTERN" value="com.mongodb.shiptracker.sort.message_ver2.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -86,12 +91,12 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="ShipTracker" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="com.mongodb.shiptracker.ShipTracker" />
+    <configuration name="MessageProcessor$Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.mongodb.shiptracker.sort.message.MessageProcessor$Main" />
       <module name="ship-tracker" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.mongodb.shiptracker.*" />
+          <option name="PATTERN" value="com.mongodb.shiptracker.sort.message.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -112,12 +117,12 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Simulator" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="com.mongodb.shiptracker.service.Simulator" />
+    <configuration name="SortedLogStore" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.mongodb.shiptracker.sort.v2.SortedLogStore" />
       <module name="ship-tracker" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.mongodb.shiptracker.service.*" />
+          <option name="PATTERN" value="com.mongodb.shiptracker.sort.v2.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -125,12 +130,33 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="com.mongodb.shiptracker.sort.message.main.Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.mongodb.shiptracker.sort.message.main.Main" />
+      <module name="ship-tracker" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.mongodb.shiptracker.sort.message.main.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Application.MessageProcessor$Main" />
+      <item itemvalue="Application.SortedLogStore" />
+      <item itemvalue="Application.com.mongodb.shiptracker.sort.message.main.Main" />
+      <item itemvalue="Application.Main" />
+      <item itemvalue="Application.ShipTrackerApp" />
+    </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.ShipTrackerApp" />
-        <item itemvalue="Application.ShipTracker" />
-        <item itemvalue="Application.Simulator" />
         <item itemvalue="Application.Main" />
+        <item itemvalue="Application.MessageProcessor$Main" />
+        <item itemvalue="Application.com.mongodb.shiptracker.sort.message.main.Main" />
+        <item itemvalue="Application.SortedLogStore" />
+        <item itemvalue="Application.ShipTrackerApp" />
       </list>
     </recent_temporary>
   </component>
@@ -173,6 +199,17 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Init" />

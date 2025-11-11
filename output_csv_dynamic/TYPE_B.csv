@@ -1,0 +1,3 @@
+timestamp,timeboot,status,note
+1000,1,OK,All good
+1140,1,WARN,"Check, risk"

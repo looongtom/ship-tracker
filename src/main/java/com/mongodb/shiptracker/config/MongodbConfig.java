@@ -13,7 +13,7 @@ import com.mongodb.client.model.TimeSeriesGranularity;
 import com.mongodb.client.model.TimeSeriesOptions;
 
 public class MongodbConfig {
-    private static final String CONNECTION_STRING = "mongodb://admin:1@localhost:27017/";
+    private static final String CONNECTION_STRING = "mongodb://admin:1@192.168.253.128:27017/";
     private static MongoDatabase database;
 
     public static MongoDatabase getDatabase() {
