@@ -45,7 +45,7 @@ public class MessageProcessor {
     public List<Message> processBatch(List<Message> batch) {
 
         List<Message> processedList = new ArrayList<>();
-        Set<Long> seenTimebootsInBatch = new HashSet<>();
+        HashSet<Long> seenTimebootsInBatch = new HashSet<>();
 
         // Biến này theo dõi timestamp hợp lệ cuối cùng đã thấy
         // BÊN TRONG VÒNG LẶP NÀY.
@@ -54,8 +54,10 @@ public class MessageProcessor {
         for (Message msg : batch) {
 
             // Bước 1: Lọc trùng (Không thay đổi)
-            if (!seenTimebootsInBatch.add(msg.getTimeboot())) {
+            if (seenTimebootsInBatch.contains(msg.getTimeboot())) {
                 continue;
+            }else{
+                seenTimebootsInBatch.add(msg.getTimeboot());
             }
 
             // Bước 2: Sửa Timestamp (LOGIC MỚI ĐƯỢC ĐƯA VÀO ĐÂY)

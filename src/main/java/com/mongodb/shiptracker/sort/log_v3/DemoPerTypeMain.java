@@ -3,6 +3,7 @@ package com.mongodb.shiptracker.sort.log_v3;
 import com.mongodb.shiptracker.sort.log_v2.CsvDateFormat;
 import com.mongodb.shiptracker.sort.log_v2.CsvIgnore;
 import com.mongodb.shiptracker.sort.log_v2.CsvName;
+import com.mongodb.shiptracker.sort.log_ver4.DemoMainTest;
 
 import java.nio.file.Path;
 import java.time.Instant;
@@ -20,32 +21,22 @@ public class DemoPerTypeMain {
     public static void main(String[] args) throws Exception {
         PerTypeCsvLogger logger = PerTypeCsvLogger.defaultInstance();
 
-        // User objects
-        User u1 = new User();
-        u1.setId(1);
-        u1.setEmail("alice@example.com");
-        u1.setRegisteredAt(Instant.parse("2025-01-01T12:00:00Z"));
-        u1.setRoles(List.of("admin"));
+        Student s = new Student();
+        s.setId(1);
+        s.setFirstName("Alice");
+        s.setLastName("Anderson");
+        s.setCreatedAt(Instant.parse("2025-01-01T08:00:00Z"));
+        s.setStudentId("S-1001");
+        s.setGrade("A");
 
-        User u2 = new User();
-        u2.setId(2);
-        u2.setEmail("bob@example.com");
-        u2.setRegisteredAt(Instant.parse("2025-02-02T13:30:00Z"));
-        u2.setRoles(List.of("billing","report"));
+        Staff t = new Staff();
+        t.setId(2);
+        t.setFirstName("Bob");
+        t.setLastName("Baker");
+        t.setCreatedAt(Instant.parse("2025-02-02T09:30:00Z"));
+        t.setStaffId("T-2002");
+        t.setDepartment("engineering");
 
-        // Order objects
-        Order o1 = new Order();
-        o1.orderId = UUID.randomUUID().toString();
-        o1.userId = 1;
-        o1.totalCents = 1500;
-        o1.placedDate = LocalDate.of(2025, 11, 12);
-
-        Order o2 = new Order();
-        o2.orderId = UUID.randomUUID().toString();
-        o2.userId = 2;
-        o2.totalCents = 2999;
-        o2.placedDate = LocalDate.of(2025, 11, 13);
-        o2.internalNote = "Should be ignored";
 
         // Audit Map (will produce its own CSV "LinkedHashMap.csv" by default)
         Map<String,Object> audit = new LinkedHashMap<>();
@@ -53,13 +44,10 @@ public class DemoPerTypeMain {
         audit.put("userId",1);
         audit.put("success",true);
 
-        logger.log(u1)
-                .log(u2)
-                .log(o1)
-                .log(o2)
-                .log(audit);
+        logger.log(s)
+                .log(t);
 
-        Path exportDir = Path.of("src/main/java/com/mongodb/shiptracker/sort/log_v2/export");
+        Path exportDir = Path.of("src/main/java/com/mongodb/shiptracker/sort/log_v3/export");
         logger.writeAll(exportDir);
 
         System.out.println("CSV files written to: " + exportDir.toAbsolutePath());
@@ -101,5 +89,53 @@ public class DemoPerTypeMain {
 
         @CsvIgnore
         public String internalNote;
+    }
+
+    // Superclass
+    public static class Person {
+        private int id;
+        private String firstName;
+        private String lastName;
+
+        @com.mongodb.shiptracker.sort.log_ver4.CsvDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX")
+        private Instant createdAt;
+
+        public int getId() { return id; }
+        public void setId(int id) { this.id = id; }
+
+        public String getFirstName() { return firstName; }
+        public void setFirstName(String firstName) { this.firstName = firstName; }
+
+        public String getLastName() { return lastName; }
+        public void setLastName(String lastName) { this.lastName = lastName; }
+
+        public Instant getCreatedAt() { return createdAt; }
+        public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
+    }
+
+    // Subclass 1
+    public static class Student extends Person {
+        private String studentId;
+        private String grade;
+
+        public String getStudentId() { return studentId; }
+        public void setStudentId(String studentId) { this.studentId = studentId; }
+
+        public String getGrade() { return grade; }
+        public void setGrade(String grade) { this.grade = grade; }
+    }
+
+    // Subclass 2
+    public static class Staff extends Person {
+        private String staffId;
+
+        @com.mongodb.shiptracker.sort.log_ver4.CsvName("dept")
+        private String department;
+
+        public String getStaffId() { return staffId; }
+        public void setStaffId(String staffId) { this.staffId = staffId; }
+
+        public String getDepartment() { return department; }
+        public void setDepartment(String department) { this.department = department; }
     }
 }

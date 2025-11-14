@@ -1,0 +1,3 @@
+user_email,id,registeredAt,roles
+alice@example.com,1,2025-01-01T12:00:00Z,admin
+bob@example.com,2,2025-02-02T13:30:00Z,billing;report

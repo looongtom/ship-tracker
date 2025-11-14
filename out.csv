@@ -1,0 +1,4 @@
+email,id,registeredAt,roles,orderId,userId,totalCents,placedDate,event,success,ip
+alice@example.com,101,2025-01-01T12:34:56Z,admin;billing,,,,,,,
+,,,,042e058a-b9dc-4981-a8a4-5b313a4e5777,101,2599,2025-11-12,,,
+,,,,,101,,,LOGIN,true,203.0.113.7
