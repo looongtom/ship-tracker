@@ -4,7 +4,6 @@ import com.mongodb.shiptracker.sort.log_v2.CsvDateFormat;
 import com.mongodb.shiptracker.sort.log_v2.CsvIgnore;
 import com.mongodb.shiptracker.sort.log_v2.CsvName;
 import com.mongodb.shiptracker.sort.log_v3.PerTypeCsvLogger;
-import com.mongodb.shiptracker.sort.log_ver4.DemoMainTest;
 
 import java.nio.file.Path;
 import java.time.Instant;
@@ -141,7 +140,7 @@ public class DemoPerTypeMain {
     public static class Staff extends Person {
         private String staffId;
 
-        @com.mongodb.shiptracker.sort.log_ver4.CsvName("dept")
+        @CsvName("dept")
         private String department;
 
         public String getStaffId() { return staffId; }

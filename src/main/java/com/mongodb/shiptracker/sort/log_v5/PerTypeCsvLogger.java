@@ -1,7 +1,5 @@
 package com.mongodb.shiptracker.sort.log_v5;
 
-import com.mongodb.shiptracker.sort.log_v2.CsvIntrospector;
-
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.Writer;
@@ -38,7 +36,7 @@ public class PerTypeCsvLogger {
         }
     }
 
-    private final Map<String, TypeBucket> buckets = new LinkedHashMap<>();
+    private final Map<String, PerTypeCsvLogger.TypeBucket> buckets = new LinkedHashMap<>();
     private final Function<Object, String> classifier;
     private final Charset charset;
     private final boolean includeSubclassInParentBucket;
@@ -93,7 +91,7 @@ public class PerTypeCsvLogger {
     public PerTypeCsvLogger log(Object obj) {
         if (obj == null) return this;
         String key = classifier.apply(obj);
-        TypeBucket bucket = buckets.computeIfAbsent(key, k -> new TypeBucket());
+        PerTypeCsvLogger.TypeBucket bucket = buckets.computeIfAbsent(key, k -> new PerTypeCsvLogger.TypeBucket());
         Map<String,String> flat = CsvIntrospector.toFlatStringMap(obj);
         bucket.addRow(flat);
         return this;
@@ -113,7 +111,7 @@ public class PerTypeCsvLogger {
         if (!Files.exists(directory)) {
             Files.createDirectories(directory);
         }
-        for (Map.Entry<String, TypeBucket> e : buckets.entrySet()) {
+        for (Map.Entry<String, PerTypeCsvLogger.TypeBucket> e : buckets.entrySet()) {
             String filename = e.getKey() + ".csv";
             Path target = directory.resolve(filename);
             writeBucket(e.getValue(), target);
@@ -124,7 +122,7 @@ public class PerTypeCsvLogger {
      * Write ONE specified bucket to a Writer. Useful for streaming a specific class.
      */
     public void writeBucketTo(String bucketKey, Writer writer) throws IOException {
-        TypeBucket bucket = buckets.get(bucketKey);
+        PerTypeCsvLogger.TypeBucket bucket = buckets.get(bucketKey);
         if (bucket == null) {
             throw new IllegalArgumentException("No bucket for key: " + bucketKey);
         }
@@ -141,13 +139,13 @@ public class PerTypeCsvLogger {
         return Collections.unmodifiableSet(buckets.keySet());
     }
 
-    private void writeBucket(TypeBucket bucket, Path path) throws IOException {
+    private void writeBucket(PerTypeCsvLogger.TypeBucket bucket, Path path) throws IOException {
         try (BufferedWriter w = Files.newBufferedWriter(path, charset)) {
             writeBucketInternal(bucket, w);
         }
     }
 
-    private void writeBucketInternal(TypeBucket bucket, Writer writer) throws IOException {
+    private void writeBucketInternal(PerTypeCsvLogger.TypeBucket bucket, Writer writer) throws IOException {
         List<String> headerList = new ArrayList<>(bucket.headers);
         writer.write(toCsvLine(headerList));
         writer.write("\n");

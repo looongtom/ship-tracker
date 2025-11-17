@@ -1,2 +1,2 @@
-grade,person,studentId
-A,com.mongodb.shiptracker.sort.log_v5.DemoPerTypeMain$Person@1376c05c,S-1001
+grade,person.createdAt,person.firstName,person.id,person.lastName,studentId
+A,2025-01-01T08:00:00Z,Alice,1,Anderson,S-1001
